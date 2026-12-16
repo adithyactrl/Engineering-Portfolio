@@ -13,6 +13,7 @@ I am an Electrical and Electronics Engineering undergraduate interested in embed
 | [Arduino Ultrasonic Radar Scanner](https://github.com/adithyactrl/Arduino-Ultrasonic-Radar) | Embedded sensing, servo scanning, visualization | Public source, browser dashboard and images |
 | [Arduino Smart Dustbin](https://github.com/adithyactrl/SmartWaste-Prototype) | Sensor-based automation | Public source and circuit illustration |
 | [Arduino IR Linear Rover](https://github.com/adithyactrl/Arduino-IR-Linear-Rover) | IR communication, motion control, state logic | Public code, schematic and simulation media |
+| [Four-Position Digital Passcode Lock](digital/Passcode-Lock/README.md) | Logisim digital logic, registers and code comparison | Circuit structure documented; simulation verification pending |
 | OP07 Butterworth Low-Pass Filter | Analog filter design and PCB layout | Design work discussed; evidence and verification still being assembled |
 
 ## Interests
