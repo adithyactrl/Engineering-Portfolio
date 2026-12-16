@@ -7,7 +7,7 @@ This index distinguishes documented repository work from experiments and ideas. 
 | Project | Repository | What is present | Status |
 |---|---|---|---|
 | Arduino Ultrasonic Radar Scanner | [Open repository](https://github.com/adithyactrl/Arduino-Ultrasonic-Radar) | Arduino radar scanner code, HC-SR04 and servo architecture, HTML dashboard, images | Public project repository; verify current physical test evidence before claiming performance |
-| Arduino Smart Dustbin | [Open repository](https://github.com/adithyactrl/SmartWaste-Prototype) | Arduino automation code/documentation and circuit illustration | Public prototype repository; physical test scope should be documented |
+| Arduino Smart Dustbin | [Open repository](https://github.com/adithyactrl/SmartWaste-Prototype) | Original proximity-triggered sketch, additional 10-second timed variant, and circuit illustration | Timed variant added; hardware verification pending |
 | Arduino IR Linear Rover | [Open repository](https://github.com/adithyactrl/Arduino-IR-Linear-Rover) | Two code variants, circuit schematic, simulation image/video | Public project with simulation evidence; do not describe as hardware-tested without confirmation |
 
 ## Design work and experiments being documented
