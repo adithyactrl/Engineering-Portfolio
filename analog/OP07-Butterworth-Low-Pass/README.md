@@ -20,6 +20,10 @@ This is not a band-pass filter.
 
 The design work and PCB preparation have been discussed, but this repository page does not yet contain the source schematic, PCB exports, simulation plots or measured frequency-response data. Therefore, no cutoff frequency, passband gain, attenuation, phase response or hardware performance is claimed here.
 
+## Design calculations
+
+See [FILTER-DESIGN-NOTES.md](FILTER-DESIGN-NOTES.md) for the low-pass and cascaded band-pass design values transcribed from the notebook pages.
+
 ## Files to add
 
 - [ ] Schematic export (PDF or image)
