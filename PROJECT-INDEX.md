@@ -27,11 +27,12 @@ See [the project record](analog/OP07-Butterworth-Low-Pass/README.md).
 
 See [embedded project notes](embedded/README.md).
 
-### Digital passcode lock
-- Digital logic authentication design discussed, including a Logisim circuit with sequential logic, comparison logic, display and lockout behaviour.
-- The exact canonical version and whether it is simulation-only or has a physical implementation need confirmation.
+### Four-position digital passcode lock
+- A Logisim 2.7.1 circuit file was supplied and inspected.
+- The circuit contains ten labelled keypad inputs, four D0–D3 OR-gate blocks, two banks of four 4-bit registers, four 4-bit comparators, four hexadecimal displays, SAVE and ENTER buttons, a 2-bit counter, a decoder, and red/green status LEDs.
+- The exact operating sequence and lockout behaviour still need simulation verification. No physical implementation is claimed.
 
-See [digital project notes](digital/README.md).
+See the [passcode-lock project documentation](digital/Passcode-Lock/README.md) and [digital project index](digital/README.md).
 
 ## Software projects
 
