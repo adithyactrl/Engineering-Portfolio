@@ -1,26 +1,22 @@
 # Digital Logic Projects
 
-## Passcode / authentication lock
+## Four-position passcode lock
 
-A digital authentication lock was discussed in both an 16-bit passcode-system context and a Logisim implementation context. The detailed circuit discussion included:
-- Sequential logic using 74LS74
-- Logic gates and decoding
-- 74LS85 comparison
-- 74LS93 counter
-- 74LS139 decoder
-- 7-segment display and LED status indication
-- Automatic progression between inputs without a separate Enter key
-- A three-failure lockout concept
+A Logisim digital-logic passcode-lock project is now documented in its own folder:
 
-The precise final circuit/version needs to be identified before this is presented as a finished project. The component list above records the discussed design, not proof that every component was used in a final build.
+- [Four-Position Digital Passcode Lock](Passcode-Lock/README.md)
 
-## Evidence needed
+The documentation is based on the supplied Logisim 2.7.1 circuit source. The circuit structure includes ten labelled keypad input pins, four D0–D3 OR-gate blocks, two banks of four 4-bit registers, four 4-bit comparators, four hexadecimal displays, SAVE and ENTER buttons, a 2-bit counter, a decoder, and red/green status LEDs.
 
-- [ ] Canonical Logisim project file or final schematic
-- [ ] State diagram / state transition table
-- [ ] Passcode comparison logic
-- [ ] Lockout behaviour test cases
-- [ ] Screenshots of successful and failed authentication simulations
-- [ ] Physical implementation evidence, if one exists
+The exact keypad encoding, SAVE/ENTER sequence, comparison truth table, and any lockout behaviour still require simulation tests. The older discussion of a 74LS-series hardware implementation is not treated as proof that those ICs appear in this Logisim file.
+
+## Evidence still needed
+
+- [ ] Commit the original .circ source file to this folder.
+- [ ] Capture a full-circuit screenshot from Logisim.
+- [ ] Verify the correct-code and wrong-code cases.
+- [ ] Verify what the counter does and whether a failed-attempt lockout exists.
+- [ ] Document the exact input sequence and LED truth table.
+- [ ] Add physical implementation evidence only if a hardware version is built.
 
 Simulation and physical hardware implementation will be described separately.
