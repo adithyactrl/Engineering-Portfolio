@@ -15,8 +15,9 @@ This index distinguishes documented repository work from experiments and ideas. 
 ### OP07 second-order Butterworth low-pass filter
 - Analog active-filter design using an OP07.
 - EasyEDA PCB work discussed: through-hole components, double-sided layout, screw terminals and ±15 V supply.
-- The project is a **low-pass filter**, not a band-pass filter.
-- Cutoff frequency, component calculations, schematic, PCB exports, simulation and physical test status still need to be added from source artifacts. No measured response is claimed here.
+- The standalone OP07 project is documented as a **second-order low-pass filter**; a separate notebook exercise shows a cascaded high-pass plus low-pass band-pass design.
+- Notebook calculations now record the low-pass stage values and the band-pass design targets of 1 kHz and 10 kHz, including the nominal RC values. These are design calculations, not simulation or measurement results.
+- The original EasyEDA source, PCB exports, simulation plots and physical test evidence still need to be added. No measured response is claimed here.
 
 See [the project record](analog/OP07-Butterworth-Low-Pass/README.md).
 
