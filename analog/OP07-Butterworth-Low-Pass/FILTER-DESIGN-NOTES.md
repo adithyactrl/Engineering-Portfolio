@@ -1,19 +1,22 @@
-# Filter design notes
+# OP07 filter design calculations
 
-These values are transcribed from the supplied handwritten design pages and recalculated for unit consistency. They describe the intended design, not verified measurements.
+These calculations are transcribed from the three supplied notebook photographs. They describe design targets only; they are not simulation results or measured hardware performance.
 
-## Common design assumptions
+## 1. Standalone second-order low-pass filter
 
-- Capacitors: \(C_2=C_3=0.01\,\mu F=10\,nF\)
-- Non-inverting stage gain: \(A_F=1+R_F/R_1=1.586\)
-- With \(R_1=27\,k\Omega\), \(R_F=0.586R_1=15.822\,k\Omega\) (nearest practical value should be selected and documented).
-- The notes use equal resistors and equal capacitors in each Sallen-Key section.
+The first photograph shows a non-inverting active low-pass stage with an RC network at the non-inverting input and a gain-setting feedback network at the inverting input.
 
-## Second-order low-pass section
+### Notebook values
 
-Target cutoff: \(f_H=10\,kHz\).
+| Component | Recorded value |
+|---|---:|
+| (R_2=R_3) | (1.592\,k\Omega) |
+| (C_2=C_3) | (0.01\,\mu F=10\,nF) |
+| (R_1) | (27\,k\Omega) |
+| (R_F) | (0.586R_1\approx15.82\,k\Omega) |
+| Output load | (10\,k\Omega) (shown in the band-pass drawing; confirm for standalone LPF) |
 
-For equal components:
+For equal R and C values, the nominal pole/cutoff frequency is calculated using:
 
 \[
 f_H=\frac{1}{2\pi RC}
@@ -21,31 +24,37 @@ f_H=\frac{1}{2\pi RC}
 
 \[
 R=\frac{1}{2\pi(10\,000)(10\,nF)}
- =1.592\,k\Omega
+=1.592\,k\Omega
 \]
 
-Thus the recorded design is:
+The non-inverting gain is:
 
-| Component | Design value |
-|---|---:|
-| \(R_2=R_3\) | 1.592 kΩ |
-| \(C_2=C_3\) | 0.01 µF (10 nF) |
-| Gain-setting \(R_1\) | 27 kΩ |
-| Feedback \(R_F\) | 15.82 kΩ calculated |
-| Output load shown in sketch | 10 kΩ |
+\[
+A_F=1+\frac{R_F}{R_1}
+\]
 
-The 10 kΩ load is transcribed from the first page; its effect on the filter response has not been evaluated here.
+With (R_1=27\,k\Omega) and (R_F=0.586R_1):
 
-## Cascaded band-pass design
+\[
+A_F=1+0.586=1.586
+\]
 
-The second supplied design page shows a high-pass section followed by a low-pass section, with target edges:
+This gain is the intended Sallen-Key Butterworth gain for the equal-component second-order section. The actual response still depends on the exact schematic, loading and component tolerances.
 
-- Lower cutoff: \(f_L=1\,kHz\)
-- Upper cutoff: \(f_H=10\,kHz\)
+## 2. Separate cascaded second-order band-pass design
 
-### High-pass section
+The second and third photographs show a separate band-pass design made by cascading:
+1. A second-order high-pass stage first.
+2. A second-order low-pass stage second.
 
-For equal resistors and capacitors:
+The notebook targets are:
+
+- Lower edge (f_L=1\,kHz)
+- Upper edge (f_H=10\,kHz)
+- (C_2=C_3=0.01\,\mu F=10\,nF) in each section
+- Stage gain target (A_F=1.586), with (R_1=27\,k\Omega) and (R_F=0.586R_1\approx15.82\,k\Omega). The second stage is labelled (R_{F2}) in the drawing; confirm its final value against the schematic.
+
+### High-pass section (lower edge)
 
 \[
 f_L=\frac{1}{2\pi RC}
@@ -53,28 +62,38 @@ f_L=\frac{1}{2\pi RC}
 
 \[
 R=\frac{1}{2\pi(1\,000)(10\,nF)}
- =15.915\,k\Omega
+=15.915\,k\Omega
 \]
 
-Recorded nominal values: \(R_2=R_3\approx15.92\,k\Omega\), and \(C_2=C_3=10\,nF\).
+The notebook records approximately (15.92\,k\Omega) for each equal resistor. Its handwritten arithmetic uses (\pi\approx3.14), giving about (15.923\,k\Omega); the value above uses a more precise (\pi).
 
-### Low-pass section
+### Low-pass section (upper edge)
+
+\[
+f_H=\frac{1}{2\pi RC}
+\]
 
 \[
 R=\frac{1}{2\pi(10\,000)(10\,nF)}
- =1.592\,k\Omega
+=1.592\,k\Omega
 \]
 
-Recorded nominal values: \(R_2=R_3\approx1.592\,k\Omega\), and \(C_2=C_3=10\,nF\).
+The notebook records approximately (1.592\,k\Omega) for each equal resistor.
 
-The notes specify a stage gain of 1.586 using \(R_1=27\,k\Omega\) and \(R_F=0.586R_1\). The drawing labels the second stage feedback resistor \(R_{F2}\); confirm whether both stages use the same gain-setting values in the final schematic.
+### Important order distinction
 
-**Order clarification:** each active section is second order. Cascading a second-order high-pass and a second-order low-pass produces a fourth-order overall band-pass response, not a second-order overall response.
+Each individual active section is second order. Cascading a second-order high-pass and a second-order low-pass gives a **fourth-order overall band-pass filter**, not a second-order overall band-pass filter.
 
-## Design checks before claiming a Butterworth response
+## 3. Engineering checks still required
 
-The equal-component cutoff calculation sets the nominal pole-frequency scale, but it does not by itself prove the Butterworth response. Verify the actual Sallen-Key topology, gain, component tolerances, OP07 supply/common-mode/output limits, loading, and stage interaction in simulation. Then compare the assembled circuit against a measured Bode plot.
+Before describing either response as verified Butterworth performance, check the final schematic and simulate the complete circuit. In particular:
 
-## Status
+- Confirm the exact Sallen-Key component connections and gain-setting resistors.
+- Include the output load and the loading between cascaded stages.
+- Check OP07 supply rails, input common-mode range, output swing and frequency behaviour for the intended signal range.
+- Run AC analysis and record the Bode magnitude and phase plots.
+- If the PCB is assembled, measure the frequency response and clearly distinguish measured results from simulation.
 
-These are design calculations transcribed from notebook photographs. They are not simulation results or hardware measurements.
+## 4. Evidence status
+
+The notebook photographs support the topology sketches, target frequencies and nominal calculations above. They do not establish a simulated response, fabricated-board operation, measured cutoff frequencies, passband gain or attenuation. Those claims should be added only when the corresponding evidence is available.
