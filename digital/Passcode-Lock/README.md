@@ -31,27 +31,3 @@ The design appears structured to enter and compare a four-symbol code. The exact
 3. The register banks hold the values used by the comparison stage.
 4. Four 4-bit comparator outputs feed the final status logic.
 5. The status LEDs provide visual feedback.
-
-This is a structural description, not a verified operating procedure. Confirm the exact SAVE/ENTER sequence, whether the register banks represent stored and entered codes, and the LED truth table through simulation before treating them as final specifications.
-
-## Verification checklist
-
-- [ ] Open the circuit in Logisim 2.7.2.1 / compatible version and confirm there are no load warnings.
-- [ ] Determine the exact keypad input encoding for each decimal digit.
-- [ ] Verify how SAVE captures the stored passcode.
-- [ ] Verify how ENTER starts or completes a comparison.
-- [ ] Test a correct four-position passcode.
-- [ ] Test an incorrect value in each individual position.
-- [ ] Test multiple incorrect entries and determine whether any lockout is implemented.
-- [ ] Record the red/green LED behaviour for success, failure, and idle states.
-- [ ] Capture screenshots of the circuit and each test case.
-
-## Current evidence status
-
-- [x] Original Logisim circuit source file supplied.
-- [x] Circuit structure inspected from the source file.
-- [ ] Simulation test cases run and recorded.
-- [ ] State/sequence diagram documented.
-- [ ] Physical hardware implementation demonstrated.
-
-No physical implementation, security strength, or tested lockout behaviour is claimed at this stage.
