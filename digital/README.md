@@ -2,7 +2,7 @@
 
 ## Passcode / authentication lock
 
-A digital authentication lock was discussed in both an 8-bit passcode-system context and a Logisim implementation context. The detailed circuit discussion included:
+A digital authentication lock was discussed in both an 16-bit passcode-system context and a Logisim implementation context. The detailed circuit discussion included:
 - Sequential logic using 74LS74
 - Logic gates and decoding
 - 74LS85 comparison
